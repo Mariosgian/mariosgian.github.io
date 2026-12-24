@@ -4,9 +4,6 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-RGG289GFKG"></script>
-<script>try{if(localStorage.getItem('cookie-consent')==='declined')window['ga-disable-G-RGG289GFKG']=true;}catch(e){}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-RGG289GFKG');</script>
-
 <title>Marios Giannoulis</title>
 <meta name="description" content="Marios Giannoulis — Computer Science student at the University of Athens. C/C++, Python, JavaScript. Building software and websites.">
 <meta name="author" content="Marios Giannoulis">
@@ -25,9 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="assets/fonts/IBMPlexSans-JetBrainsMono.css" rel="stylesheet">
 
 <style>
   :root {
@@ -169,24 +164,6 @@
   /* Footer */
   footer { border-top: 1px solid var(--border); padding: 16px 0; text-align: center; }
   footer p { color: var(--muted); font-size: 12px; }
-
-  /* Cookie banner */
-  .cookie-banner {
-    position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-    background: var(--surface); border-top: 1px solid var(--border);
-    padding: 14px 24px; display: flex; align-items: center; justify-content: center;
-    gap: 16px; flex-wrap: wrap;
-  }
-  .cookie-banner p { color: var(--muted); font-size: 13px; margin: 0; }
-  .cookie-banner button {
-    background: var(--accent); color: #0a0a0a; border: none; border-radius: 4px;
-    padding: 6px 16px; font-size: 13px; font-weight: 600; cursor: pointer;
-    font-family: inherit;
-  }
-  .cookie-banner button.decline {
-    background: transparent; color: var(--muted); border: 1px solid var(--border);
-  }
-  .cookie-banner.hidden { display: none; }
 
   /* Mobile nav */
   .mobile-toggle { display: none; background: none; border: none; color: var(--text); font-size: 20px; cursor: pointer; padding: 4px; }
@@ -433,37 +410,11 @@
 
 <footer>
   <div class="container">
-    <p>&copy; 2026 Marios Konstantinos Giannoulis</p>
+    <p>&copy; <span data-year>2026</span> Marios Konstantinos Giannoulis</p>
   </div>
 </footer>
 
-<div class="cookie-banner" id="cookie-banner">
-  <p>This site uses cookies for analytics.</p>
-  <button onclick="acceptCookies()">Accept</button>
-  <button class="decline" onclick="declineCookies()">Decline</button>
-</div>
-
 <script>
-// Cookie consent
-(function() {
-  var consent = null;
-  try { consent = localStorage.getItem('cookie-consent'); } catch(e) {}
-  if (consent === 'accepted' || consent === 'declined') {
-    document.getElementById('cookie-banner').classList.add('hidden');
-    if (consent === 'declined') {
-      window['ga-disable-G-RGG289GFKG'] = true;
-    }
-  }
-})();
-function acceptCookies() {
-  try { localStorage.setItem('cookie-consent', 'accepted'); } catch(e) {}
-  document.getElementById('cookie-banner').classList.add('hidden');
-}
-function declineCookies() {
-  window['ga-disable-G-RGG289GFKG'] = true;
-  try { localStorage.setItem('cookie-consent', 'declined'); } catch(e) {}
-  document.getElementById('cookie-banner').classList.add('hidden');
-}
 
 // Cursor glow
 document.addEventListener('mousemove', function(e) {
@@ -544,5 +495,6 @@ document.querySelectorAll('#nav-links a').forEach(function(a) {
 })();
 </script>
 
+<script src="assets/consent.js" data-ga="G-RGG289GFKG" data-legacy-key="cookie-consent" defer></script>
 </body>
 </html>
