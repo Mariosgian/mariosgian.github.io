@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <title>Marios Giannoulis</title>
-<meta name="description" content="Marios Giannoulis — Computer Science student at the University of Athens. C/C++, Python, JavaScript. Building software and websites.">
+<meta name="description" content="Marios Giannoulis — Computer Science student at the University of Athens. C/C++, Python, JavaScript. Founder of Pixel Node Studio, building and shipping websites for clients.">
 <meta name="author" content="Marios Giannoulis">
 <link rel="canonical" href="https://mariosgian.com/">
 <meta name="theme-color" content="#0a0a0a">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Marios Giannoulis","url":"https://mariosgian.com/","image":"https://mariosgian.com/images/preview.jpg","jobTitle":"Software Developer","sameAs":["https://github.com/Mariosgian","https://www.linkedin.com/in/marios-konstantinos-giannoulis-129576289","https://www.instagram.com/giannoulis.m","https://www.behance.net/mariosgian"]}
+{"@context":"https://schema.org","@type":"Person","name":"Marios Giannoulis","url":"https://mariosgian.com/","image":"https://mariosgian.com/images/preview.jpg","jobTitle":"Software & Web Developer","worksFor":{"@type":"Organization","name":"Pixel Node Studio","url":"https://pixelnodestudio.com"},"alumniOf":{"@type":"CollegeOrUniversity","name":"National and Kapodistrian University of Athens"},"sameAs":["https://github.com/Mariosgian","https://www.linkedin.com/in/marios-konstantinos-giannoulis-129576289","https://www.behance.net/mariosgian"]}
 </script>
 
 <meta property="og:type" content="website">
@@ -144,7 +144,7 @@
   }
 
   .contact-cards {
-    margin-top: 24px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px;
+    margin-top: 24px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px;
   }
   .contact-card {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
@@ -160,6 +160,45 @@
   @media (max-width: 400px) {
     .contact-cards { grid-template-columns: repeat(2, 1fr); }
   }
+
+  /* Hero role + CTAs */
+  .hero .role { color: var(--accent); font-size: 16px; font-weight: 500; margin-bottom: 20px; letter-spacing: 0.01em; }
+  .cta-row { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 8px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 6px; font-size: 15px; font-weight: 600;
+    border: 1px solid var(--border); color: var(--text); background: var(--surface);
+    transition: border-color 0.2s, opacity 0.2s;
+  }
+  .btn:hover { border-color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #0a0a0a; border-color: var(--accent); }
+  .btn.primary:hover { opacity: 0.85; }
+
+  /* Experience */
+  .exp-item { display: grid; grid-template-columns: 140px 1fr; gap: 24px; }
+  .exp-item .when { color: var(--accent); font-size: 13px; font-weight: 500; padding-top: 3px; }
+  .exp-item h3 { font-size: 17px; font-weight: 600; }
+  .exp-item .org { color: var(--muted); font-size: 15px; }
+  .exp-item ul { margin: 12px 0 0 18px; color: var(--muted); font-size: 15px; }
+  .exp-item li { margin-bottom: 6px; }
+  @media (max-width: 600px) { .exp-item { grid-template-columns: 1fr; gap: 4px; } }
+
+  /* Featured projects */
+  .featured { padding: 28px 0; border-bottom: 1px solid var(--border); }
+  .featured .project-thumb { margin: 0 0 16px; max-height: none; height: auto; aspect-ratio: 1280 / 670; }
+  .featured h3 { font-size: 19px; font-weight: 600; }
+  .featured h3 a { color: var(--text); }
+  .featured dl { margin-top: 10px; display: grid; grid-template-columns: 92px 1fr; gap: 6px 12px; font-size: 15px; }
+  .featured dt { color: var(--accent); font-size: 13px; font-weight: 500; padding-top: 2px; }
+  .featured dd { color: var(--muted); }
+  .featured .links-row { margin-top: 12px; display: flex; gap: 16px; }
+  .featured .links-row a { font-size: 14px; }
+  h3.sub { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin: 36px 0 4px; }
+  .badge { font-size: 12px; font-weight: 500; color: var(--muted); border: 1px solid var(--border); border-radius: 4px; padding: 1px 7px; margin-left: 8px; vertical-align: middle; }
+
+  /* Skill groups */
+  .skill-group { margin-bottom: 20px; }
+  .skill-group h3 { font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 10px; }
 
   /* Footer */
   footer { border-top: 1px solid var(--border); padding: 16px 0; text-align: center; }
@@ -183,12 +222,12 @@
 
 <nav>
   <div class="container inner">
-    <a href="#" class="logo">My Portfolio</a>
+    <a href="#" class="logo">Marios Giannoulis</a>
     <button class="mobile-toggle" id="nav-toggle" aria-label="Menu">&#9776;</button>
     <div class="links" id="nav-links">
+      <a href="#experience">Experience</a>
       <a href="#projects">Projects</a>
-      <a href="#work">Work</a>
-      <a href="#education">Education</a>
+      <a href="#work">Client Work</a>
       <a href="#skills">Skills</a>
       <a href="#contact">Contact</a>
       <a href="cv/Marios-Giannoulis-CV.pdf">CV</a>
@@ -201,32 +240,67 @@
   <!-- Hero -->
   <div class="hero">
     <h1>Marios Konstantinos Giannoulis</h1>
-    <p style="color: var(--accent); font-size: 15px; font-weight: 500; margin-bottom: 14px; letter-spacing: 0.02em;">About Me</p>
+    <p class="role">CS Student @ UoA &middot; Software &amp; Web Developer &middot; Founder of Pixel Node Studio</p>
     <p class="subtitle">
-      Hey, I'm Marios — currently in my 3rd year studying Informatics and Telecommunications at UoA.
-      I write most of my code in C++ and Python, and I enjoy solving algorithmic problems
-      and building systems from scratch.
+      3rd-year Informatics and Telecommunications student at the University of Athens.
+      I write systems and algorithms in C/C++ and Python, and I build and ship production
+      websites for real clients through my studio, <a href="https://pixelnodestudio.com" target="_blank" rel="noopener">Pixel Node Studio</a>.
     </p>
-    <p class="subtitle" style="margin-top: 0;">
-      Alongside my studies, I run <a href="https://pixelnodestudio.com" target="_blank" rel="noopener">Pixel Node Studio</a> —
-      a freelance web studio where I design, develop, and deliver complete websites for clients,
-      from initial concept to deployment.
-    </p>
-    <p class="subtitle" style="margin-top: 0;">
-      I work across the full stack, but I'm most at home turning ideas into clean, functional products.
-    </p>
+    <div class="cta-row">
+      <a href="#projects" class="btn primary">View projects</a>
+      <a href="cv/Marios-Giannoulis-CV.pdf" class="btn">Download CV</a>
+      <a href="https://github.com/Mariosgian" target="_blank" rel="noopener" class="btn">GitHub</a>
+    </div>
   </div>
+
+  <!-- Experience -->
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="exp-item">
+      <div class="when mono">Sep 2025 &mdash; Present</div>
+      <div>
+        <h3>Founder &amp; Web Developer</h3>
+        <p class="org"><a href="https://pixelnodestudio.com" target="_blank" rel="noopener">Pixel Node Studio</a> &middot; Freelance, Athens</p>
+        <ul>
+          <li>Design, build and deploy websites for small businesses and professionals, from first brief to launch.</li>
+          <li>Shipped multilingual sites (EN/GR/FR), contact forms, SEO and GDPR-compliant cookie consent.</li>
+          <li>Maintain every client site as self-contained static builds: no third-party CDNs, fast and low-maintenance.</li>
+        </ul>
+        <!-- Testimonial: add a real quote from a client here once you have their OK, e.g.
+        <blockquote class="quote">"..." <cite>— Zoi Lama, Lawyer</cite></blockquote> -->
+      </div>
+    </div>
+  </section>
 
   <!-- Projects -->
   <section id="projects">
     <h2>Projects</h2>
+
+    <div class="featured">
+      <a href="https://mesosoros-dit.pages.dev" target="_blank" rel="noopener"><img src="images/project-gpa.jpg" alt="GPA Calculator for UoA Informatics students" class="project-thumb" loading="lazy" width="1280" height="670"></a>
+      <div class="project-header">
+        <h3><a href="https://mesosoros-dit.pages.dev" target="_blank" rel="noopener">GPA Calculator &mdash; UoA Informatics</a></h3>
+        <span class="tech mono">JavaScript &middot; Web App</span>
+      </div>
+      <dl>
+        <dt>Problem</dt><dd>Students had no simple way to compute their ECTS-weighted GPA the way the department does.</dd>
+        <dt>Built</dt><dd>A single-file, zero-dependency web app with the full course catalog, live ECTS-weighted GPA, a target-grade calculator and dark/light mode. Data stays in the browser.</dd>
+        <dt>Result</dt><dd>Deployed on Cloudflare Pages and shared with fellow students of the department.</dd>
+      </dl>
+      <div class="links-row">
+        <a href="https://mesosoros-dit.pages.dev" target="_blank" rel="noopener">Live &rarr;</a>
+        <a href="https://github.com/Mariosgian/mesosoros-dit" target="_blank" rel="noopener">GitHub &rarr;</a>
+      </div>
+    </div>
+
+    <h3 class="sub">More projects</h3>
 
     <div class="project">
       <div class="project-header">
         <h3><a href="https://github.com/Mariosgian/self-driving-car-simulation-cpp" target="_blank" rel="noopener">Self-Driving Car Simulation</a></h3>
         <span class="tech mono">C++ · Simulation</span>
       </div>
-      <p>Autonomous vehicle navigating a GridWorld using sensors, sensor fusion and GPS navigation logic.</p>
+      <p>About 1,200 lines of C++ simulating an autonomous car in a 2D grid world with moving cars, bikes, traffic lights and signs. Lidar, radar and camera sensors feed a sensor-fusion engine; navigation follows GPS waypoints. Polymorphic object hierarchy managed with <code>std::unique_ptr</code>.</p>
       <div class="links-row"><a href="https://github.com/Mariosgian/self-driving-car-simulation-cpp" target="_blank">GitHub &rarr;</a></div>
     </div>
 
@@ -241,10 +315,10 @@
 
     <div class="project">
       <div class="project-header">
-        <h3><a href="https://github.com/Mariosgian/TSP-Algorithm" target="_blank" rel="noopener">Traveling Salesman Solver</a></h3>
-        <span class="tech mono">C++ · Algorithms</span>
+        <h3><a href="https://github.com/Mariosgian/TSP-Algorithm" target="_blank" rel="noopener">Travelling Salesman Solver</a></h3>
+        <span class="tech mono">C · Algorithms</span>
       </div>
-      <p>Heuristic algorithms for the Traveling Salesman Problem — comparing nearest-neighbor, greedy and 2-opt route optimization.</p>
+      <p>Reads a city-distance map from file, builds a distance matrix and finds the optimal tour with recursive backtracking.</p>
       <div class="links-row"><a href="https://github.com/Mariosgian/TSP-Algorithm" target="_blank">GitHub &rarr;</a></div>
     </div>
 
@@ -259,31 +333,10 @@
 
     <div class="project">
       <div class="project-header">
-        <h3><a href="https://github.com/Mariosgian/js-finance-dashboard" target="_blank" rel="noopener">Finance Dashboard</a></h3>
-        <span class="tech mono">JavaScript · Canvas API</span>
-      </div>
-      <p>Personal finance tracker with interactive charts built on Canvas API — no libraries. Category breakdowns, CSV export, localStorage persistence. Zero dependencies.</p>
-      <div class="links-row"><a href="https://github.com/Mariosgian/js-finance-dashboard" target="_blank">GitHub &rarr;</a></div>
-    </div>
-
-    <div class="project">
-      <div class="project-header">
-        <h3><a href="https://mesosoros-dit.pages.dev" target="_blank" rel="noopener">GPA Calculator — UoA</a></h3>
-        <span class="tech mono">JavaScript · Web App</span>
-      </div>
-      <p>ECTS-weighted GPA calculator for UoA Informatics students. Full course catalog, dark/light mode, deployed on Cloudflare Pages.</p>
-      <div class="links-row">
-        <a href="https://mesosoros-dit.pages.dev" target="_blank">Live &rarr;</a>
-        <a href="https://github.com/Mariosgian/mesosoros-dit" target="_blank">GitHub &rarr;</a>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-header">
-        <h3><a href="https://github.com/Mariosgian/Factor" target="_blank" rel="noopener">Factorization Algorithm</a></h3>
+        <h3><a href="https://github.com/Mariosgian/Factor" target="_blank" rel="noopener">Semiprime Factorization</a></h3>
         <span class="tech mono">C · Number Theory</span>
       </div>
-      <p>Efficient integer factorization using number theory techniques.</p>
+      <p>Pollard's Rho on 128-bit integers with overflow-safe modular multiplication; factors 24-digit semiprimes in under 2 seconds.</p>
       <div class="links-row"><a href="https://github.com/Mariosgian/Factor" target="_blank">GitHub &rarr;</a></div>
     </div>
   </section>
@@ -337,30 +390,39 @@
 
   <!-- Skills -->
   <section id="skills">
-    <h2>Technologies</h2>
-    <div class="skills-grid">
-      <span class="skill">C</span>
-      <span class="skill">C++</span>
-      <span class="skill">Python</span>
-      <span class="skill">JavaScript</span>
-      <span class="skill">Java</span>
-      <span class="skill">SQL</span>
-      <span class="skill">HTML/CSS</span>
-      <span class="skill">React</span>
-      <span class="skill">Node.js</span>
-      <span class="skill">Express</span>
-      <span class="skill">Tailwind</span>
-      <span class="skill">Bootstrap</span>
-      <span class="skill">Git</span>
-      <span class="skill">GitHub</span>
-      <span class="skill">Linux</span>
-      <span class="skill">Bash</span>
-      <span class="skill">MySQL</span>
-      <span class="skill">MongoDB</span>
-      <span class="skill">REST APIs</span>
-      <span class="skill">Figma</span>
-      <span class="skill">Cloudflare</span>
-      <span class="skill">Netlify</span>
+    <h2>Skills</h2>
+    <div class="skill-group">
+      <h3>Languages</h3>
+      <div class="skills-grid">
+        <span class="skill">C</span>
+        <span class="skill">C++</span>
+        <span class="skill">Python</span>
+        <span class="skill">JavaScript</span>
+        <span class="skill">SQL</span>
+        <span class="skill">HTML/CSS</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Web &amp; Libraries</h3>
+      <div class="skills-grid">
+        <span class="skill">Tailwind CSS</span>
+        <span class="skill">Canvas API</span>
+        <span class="skill">REST APIs</span>
+        <span class="skill">httpx / asyncio</span>
+        <span class="skill">Pydantic</span>
+        <span class="skill">SQLite</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Tools &amp; Deployment</h3>
+      <div class="skills-grid">
+        <span class="skill">Git &amp; GitHub</span>
+        <span class="skill">Linux</span>
+        <span class="skill">Bash</span>
+        <span class="skill">Figma</span>
+        <span class="skill">Cloudflare Pages</span>
+        <span class="skill">Netlify</span>
+      </div>
     </div>
     <div style="margin-top: 16px;">
       <span style="color: var(--muted); font-size: 15px;">Greek (native) · English (C2) · French (B2)</span>
@@ -390,10 +452,6 @@
       <a href="https://github.com/Mariosgian" target="_blank" rel="noopener" class="contact-card">
         <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
         <span>GitHub</span>
-      </a>
-      <a href="https://www.instagram.com/giannoulis.m" target="_blank" rel="noopener" class="contact-card">
-        <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C5.829 0 5.556.01 4.703.048 3.85.088 3.269.222 2.76.42a3.917 3.917 0 00-1.417.923A3.927 3.927 0 00.42 2.76C.222 3.268.087 3.85.048 4.7.01 5.555 0 5.827 0 8.001c0 2.172.01 2.444.048 3.297.04.852.174 1.433.372 1.942.205.526.478.972.923 1.417.444.445.89.719 1.416.923.51.198 1.09.333 1.942.372C5.555 15.99 5.827 16 8 16s2.444-.01 3.298-.048c.851-.04 1.434-.174 1.943-.372a3.916 3.916 0 001.416-.923c.445-.445.718-.891.923-1.417.197-.509.332-1.09.372-1.942C15.99 10.445 16 10.173 16 8s-.01-2.445-.048-3.299c-.04-.851-.175-1.433-.372-1.941a3.926 3.926 0 00-.923-1.417A3.911 3.911 0 0013.24.42c-.51-.198-1.092-.333-1.943-.372C10.443.01 10.172 0 7.998 0h.003zm-.717 1.442h.718c2.136 0 2.389.007 3.232.046.78.035 1.204.166 1.486.275.373.145.64.319.92.599.28.28.453.546.598.92.11.281.24.705.275 1.485.039.843.047 1.096.047 3.231s-.008 2.389-.047 3.232c-.035.78-.166 1.203-.275 1.485a2.47 2.47 0 01-.599.919c-.28.28-.546.453-.92.598-.28.11-.704.24-1.485.276-.843.038-1.096.047-3.232.047s-2.39-.009-3.233-.047c-.78-.036-1.203-.166-1.485-.276a2.478 2.478 0 01-.92-.598 2.48 2.48 0 01-.6-.92c-.109-.281-.24-.705-.275-1.485-.038-.843-.046-1.096-.046-3.233 0-2.136.008-2.388.046-3.231.036-.78.166-1.204.276-1.486.145-.373.319-.64.599-.92.28-.28.546-.453.92-.598.282-.11.705-.24 1.485-.276.738-.034 1.024-.044 2.515-.045v.002zm4.988 1.328a.96.96 0 100 1.92.96.96 0 000-1.92zm-4.27 1.122a4.109 4.109 0 100 8.217 4.109 4.109 0 000-8.217zm0 1.441a2.667 2.667 0 110 5.334 2.667 2.667 0 010-5.334z"/></svg>
-        <span>Instagram</span>
       </a>
       <a href="https://www.behance.net/mariosgian" target="_blank" rel="noopener" class="contact-card">
         <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M4.654 3c.461 0 .887.035 1.278.14.39.07.711.216.996.391.286.176.497.426.641.747.14.32.216.711.216 1.137 0 .496-.106.922-.356 1.242-.215.32-.566.606-.997.817.606.176 1.067.496 1.348.922.281.426.461.957.461 1.563 0 .496-.105.922-.285 1.278a2.317 2.317 0 01-.782.887 3.384 3.384 0 01-1.172.532c-.461.105-.957.176-1.488.176H0V3h4.654zm-.285 3.978c.39 0 .71-.105.957-.285.246-.18.355-.497.355-.887 0-.216-.035-.39-.105-.532a.931.931 0 00-.32-.355 1.84 1.84 0 00-.461-.176c-.176-.035-.356-.07-.567-.07H2.174v2.305h2.195zm.107 4.187c.21 0 .425-.035.606-.07.176-.035.356-.106.496-.216s.25-.215.356-.39c.07-.176.14-.391.14-.641 0-.496-.14-.852-.426-1.102-.285-.215-.676-.32-1.137-.32H2.174v2.74h2.302zm6.689-.428c.285.285.711.428 1.278.428.39 0 .746-.106 1.032-.286.285-.215.46-.426.532-.64h1.77c-.286.852-.712 1.488-1.278 1.84-.566.355-1.243.532-2.06.532-.567 0-1.068-.07-1.529-.248-.46-.141-.851-.39-1.172-.676a3.23 3.23 0 01-.746-1.137c-.176-.461-.285-.957-.285-1.563 0-.567.105-1.067.285-1.528.176-.461.426-.852.747-1.172.32-.32.711-.567 1.172-.746A4.384 4.384 0 0111.443 6c.601 0 1.137.105 1.598.355.46.215.852.532 1.137.922.32.39.532.852.676 1.387.105.461.14.957.105 1.488H10.48c0 .567.214 1.032.496 1.317h.002zm2.302-3.187c-.246-.25-.641-.39-1.137-.39-.32 0-.601.07-.817.176a1.681 1.681 0 00-.496.39c-.14.14-.215.32-.285.496-.035.14-.07.285-.07.39h3.17c-.07-.46-.25-.816-.496-1.067h.131zm-1.385-3.55h3.82v.89h-3.82V4z"/></svg>
